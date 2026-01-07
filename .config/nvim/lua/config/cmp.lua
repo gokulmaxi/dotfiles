@@ -3,6 +3,7 @@ if not ok_cmp then
   return
 end
 
+local compare = require("cmp.config.compare")
 local ok_luasnip, luasnip = pcall(require, "luasnip")
 if not ok_luasnip then
   return
@@ -48,4 +49,56 @@ cmp.setup({
     { name = "path" },
     { name = "buffer" },
   }),
+  formatting = {
+    format = function(entry, item)
+      local detail = item.detail or ""
+      local doc = ""
+      if type(item.documentation) == "string" then
+        doc = item.documentation
+      elseif type(item.documentation) == "table" and item.documentation.value then
+        doc = item.documentation.value
+      end
+      local text = (detail .. " " .. doc):lower()
+      if text:find("required", 1, true) then
+        item.menu = (item.menu or "") .. " [req]"
+      end
+      return item
+    end,
+  },
+})
+
+local function is_required_item(entry)
+  local item = entry.completion_item or {}
+  local detail = item.detail or ""
+  local doc = ""
+  if type(item.documentation) == "string" then
+    doc = item.documentation
+  elseif type(item.documentation) == "table" and item.documentation.value then
+    doc = item.documentation.value
+  end
+  local text = (detail .. " " .. doc):lower()
+  return text:find("required", 1, true) ~= nil
+end
+
+cmp.setup.filetype({ "terraform", "terraform-vars", "hcl" }, {
+  sorting = {
+    comparators = {
+      function(entry1, entry2)
+        local a = is_required_item(entry1)
+        local b = is_required_item(entry2)
+        if a ~= b then
+          return a
+        end
+      end,
+      compare.offset,
+      compare.exact,
+      compare.score,
+      compare.recently_used,
+      compare.locality,
+      compare.kind,
+      compare.sort_text,
+      compare.length,
+      compare.order,
+    },
+  },
 })

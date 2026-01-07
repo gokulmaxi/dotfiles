@@ -4,6 +4,10 @@ if ok_cmp then
   capabilities = cmp_nvim_lsp.default_capabilities(capabilities)
 end
 
+vim.diagnostic.config({
+  virtual_lines = true,
+})
+
 local ok_mason, mason = pcall(require, "mason")
 if ok_mason then
   mason.setup()
@@ -19,6 +23,7 @@ if ok_mason_lsp then
       "yamlls",
       "bashls",
       "marksman",
+      "terraformls",
     },
     automatic_installation = true,
   })
@@ -69,6 +74,18 @@ local servers = {
     cmd = { "marksman", "server" },
     filetypes = { "markdown" },
     root_dir = root_from({ ".git" }),
+  },
+  terraformls = {
+    cmd = { "terraform-ls", "serve" },
+    filetypes = { "terraform", "terraform-vars", "hcl" },
+    root_dir = root_from({ ".git", ".terraform", "main.tf", "variables.tf", "providers.tf" }),
+    settings = {
+      terraform = {
+        experimentalFeatures = {
+          prefillRequiredFields = true,
+        },
+      },
+    },
   },
 }
 
