@@ -22,3 +22,5 @@ map("n", "<leader>cL", function()
   diagnostics_virtual_lines = not diagnostics_virtual_lines
   vim.diagnostic.config({ virtual_lines = diagnostics_virtual_lines })
 end, { desc = "Toggle diagnostic virtual lines" })
+
+map("n", "<leader>td", "<cmd>TerraformDocOpen<cr>", { desc = "Terraform doc" })

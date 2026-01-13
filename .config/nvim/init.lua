@@ -1,5 +1,7 @@
 require("config.options")
+require("config.filetypes")
 require("config.keymaps")
+require("config.terraform")
 require("config.autosave")
 require("config.lazy")
 require("config.lsp")

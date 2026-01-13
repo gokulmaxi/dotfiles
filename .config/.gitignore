@@ -35,3 +35,4 @@ Icon?
 **/node_modules/
 raycast/extensions/
 iterm2/
+tfenv/versions/*

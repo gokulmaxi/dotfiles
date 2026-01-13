@@ -80,6 +80,7 @@ return {
       -- Leader groups for which-key hints.
       wk.add({
         { "<leader>c", group = "code" },
+        { "<leader>p", group = "projects" },
         { "<leader>s", group = "search" },
         { "<leader>t", group = "telescope" },
         { "<leader>w", group = "write" },
@@ -113,5 +114,47 @@ return {
       })
       pcall(telescope.load_extension, "fzf")
     end,
+  },
+  {
+    "ahmedkhalf/project.nvim",
+    dependencies = { "nvim-telescope/telescope.nvim" },
+    config = function()
+      local ok, project = pcall(require, "project_nvim")
+      if not ok then
+        return
+      end
+      project.setup({
+        detection_methods = { "pattern" },
+        patterns = { ".git", "Makefile", "package.json", "pyproject.toml", "go.mod" },
+      })
+      local ok_telescope, telescope = pcall(require, "telescope")
+      if ok_telescope then
+        pcall(telescope.load_extension, "projects")
+      end
+    end,
+  },
+  {
+    "nvim-tree/nvim-tree.lua",
+    dependencies = { "nvim-tree/nvim-web-devicons" },
+    config = function()
+      local ok, nvim_tree = pcall(require, "nvim-tree")
+      if not ok then
+        return
+      end
+      nvim_tree.setup({
+        view = { width = 32 },
+        renderer = { icons = { show = { git = true, folder = true, file = true } } },
+        filters = { dotfiles = false },
+      })
+    end,
+  },
+  {
+    "allaman/tf.nvim",
+    ft = { "terraform", "terraform-vars", "hcl" },
+    opts = {
+      doc = {
+        default_action = "open",
+      },
+    },
   },
 }
