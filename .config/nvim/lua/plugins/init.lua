@@ -80,6 +80,7 @@ return {
       -- Leader groups for which-key hints.
       wk.add({
         { "<leader>c", group = "code" },
+        { "<leader>g", group = "git" },
         { "<leader>p", group = "projects" },
         { "<leader>s", group = "search" },
         { "<leader>t", group = "telescope" },
@@ -113,6 +114,17 @@ return {
         },
       })
       pcall(telescope.load_extension, "fzf")
+    end,
+  },
+  {
+    "lewis6991/gitsigns.nvim",
+    dependencies = { "nvim-lua/plenary.nvim" },
+    config = function()
+      local ok, gitsigns = pcall(require, "gitsigns")
+      if not ok then
+        return
+      end
+      gitsigns.setup()
     end,
   },
   {
