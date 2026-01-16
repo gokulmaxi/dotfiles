@@ -79,15 +79,15 @@ return {
       wk.setup()
       -- Leader groups for which-key hints.
       wk.add({
-        { "<leader>c", group = "code" },
-        { "<leader>g", group = "git" },
-        { "<leader>p", group = "projects" },
-        { "<leader>s", group = "search" },
-        { "<leader>t", group = "telescope" },
-        { "<leader>w", group = "write" },
-        { "<leader>q", group = "quit" },
-        { "<leader>e", group = "explorer" },
-        { "<leader>h", group = "search" },
+        { "<leader>b", group = "Buffers" },
+        { "<leader>c", group = "Code" },
+        { "<leader>e", group = "Explorer" },
+        { "<leader>g", group = "Git" },
+        { "<leader>p", group = "Projects" },
+        { "<leader>q", group = "Quit" },
+        { "<leader>s", group = "Search" },
+        { "<leader>t", group = "Telescope" },
+        { "<leader>w", group = "Windows" },
       })
     end,
   },
