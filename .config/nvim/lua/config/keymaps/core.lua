@@ -6,6 +6,7 @@ map("n", "<leader>w", ":write<CR>", { desc = "Write File" })
 map("n", "<leader>q", ":quit<CR>", { desc = "Quit Window" })
 map("n", "<leader>h", ":nohlsearch<CR>", { desc = "Clear Search Highlight" })
 map("n", "<leader>e", "<cmd>NvimTreeToggle<cr>", { desc = "File Explorer" })
+map("n", "<leader>r", "<cmd>source $MYVIMRC<cr>", { desc = "Reload Config" })
 
 map("n", "<leader>bp", "<cmd>bprevious<cr>", { desc = "Previous Buffer" })
 map("n", "<leader>bn", "<cmd>bnext<cr>", { desc = "Next Buffer" })

@@ -79,6 +79,7 @@ return {
       wk.setup()
       -- Leader groups for which-key hints.
       wk.add({
+        { "<leader>a", group = "AI/Claude Code" },
         { "<leader>b", group = "Buffers" },
         { "<leader>c", group = "Code" },
         { "<leader>e", group = "Explorer" },
@@ -168,5 +169,16 @@ return {
         default_action = "open",
       },
     },
+  },
+  {
+    "folke/snacks.nvim",
+    priority = 1000,
+    lazy = false,
+    opts = {},
+  },
+  {
+    "coder/claudecode.nvim",
+    dependencies = { "folke/snacks.nvim" },
+    config = true,
   },
 }
